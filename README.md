@@ -1,13 +1,13 @@
 # PerchFalcon
 
-# 🛸 Drone Simulation Environments (PyBullet)
+# Drone Simulation Environments (PyBullet)
 
 This repository contains a collection of **modular PyBullet environments** for simulating a quadrotor drone under progressively complex scenarios.
 
 The environments are intentionally designed as **base / skeleton environments**:
-- ✅ Physics and geometry only
-- ❌ No PID control yet
-- ❌ No Reinforcement Learning yet
+- Physics and geometry only
+- No PID control yet
+- No Reinforcement Learning yet
 
 Control and learning logic will be added incrementally on top of these environments.
 
