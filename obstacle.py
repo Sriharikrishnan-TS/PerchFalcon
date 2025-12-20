@@ -1,11 +1,12 @@
 import pybullet as p
 import time
+import numpy as np
 from base_env import BaseDroneEnv
 
 
 class ObstacleEnv(BaseDroneEnv):
     """
-    Drone spawns with static obstacles.
+    Drone spawns with spread-out vertical cuboid obstacles.
     """
 
     def __init__(self, urdf_path, gui=True):
@@ -13,8 +14,27 @@ class ObstacleEnv(BaseDroneEnv):
         self._spawn_obstacles()
 
     def _spawn_obstacles(self):
-        for x in [1, 2, 3]:
-            p.loadURDF("cube.urdf", [x+2, 0, 1])
+        # Tall cuboid pillar
+        pillar_shape = p.createCollisionShape(
+            p.GEOM_BOX,
+            halfExtents=[0.15, 0.15, 1.5]
+        )
+
+        num_obstacles = 6
+        start_x = 2.0
+        spacing = 1.2
+        y_range = 3.0  # how spread out sideways
+
+        for i in range(num_obstacles):
+            x = start_x + i * spacing + np.random.uniform(-0.2, 0.2)
+            y = np.random.uniform(-y_range, y_range)
+            z = 1.5  # half height
+
+            p.createMultiBody(
+                baseMass=0,
+                baseCollisionShapeIndex=pillar_shape,
+                basePosition=[x, y, z]
+            )
 
 
 if __name__ == "__main__":
